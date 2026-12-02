@@ -83,7 +83,8 @@ public class BookController {
             @ApiResponse(responseCode = "201", description = "Libro creado"),
             @ApiResponse(responseCode = "400", description = "Datos inválidos"),
             @ApiResponse(responseCode = "401", description = "Autenticación requerida o token inválido"),
-            @ApiResponse(responseCode = "403", description = "Acceso denegado")
+            @ApiResponse(responseCode = "403", description = "Acceso denegado"),
+            @ApiResponse(responseCode = "409", description = "Conflicto con el estado actual o integridad de datos")
     })
     public ResponseEntity<Book> create(@RequestBody Book book) {
         Book saved = bookService.save(book);
@@ -114,7 +115,8 @@ public class BookController {
             @ApiResponse(responseCode = "400", description = "Datos inválidos"),
             @ApiResponse(responseCode = "401", description = "Autenticación requerida o token inválido"),
             @ApiResponse(responseCode = "403", description = "Acceso denegado"),
-            @ApiResponse(responseCode = "404", description = "Libro no encontrado")
+            @ApiResponse(responseCode = "404", description = "Libro no encontrado"),
+            @ApiResponse(responseCode = "409", description = "Conflicto con el estado actual o integridad de datos")
     })
     public ResponseEntity<Book> update(
             @Parameter(name = "id", description = "Identificador del libro", in = ParameterIn.PATH, required = true, example = "1")
@@ -134,7 +136,8 @@ public class BookController {
             @ApiResponse(responseCode = "204", description = "Libro eliminado"),
             @ApiResponse(responseCode = "401", description = "Autenticación requerida o token inválido"),
             @ApiResponse(responseCode = "403", description = "Acceso denegado"),
-            @ApiResponse(responseCode = "404", description = "Libro no encontrado")
+            @ApiResponse(responseCode = "404", description = "Libro no encontrado"),
+            @ApiResponse(responseCode = "409", description = "Conflicto con el estado actual o integridad de datos")
     })
     public ResponseEntity<Void> delete(
             @Parameter(name = "id", description = "Identificador del libro", in = ParameterIn.PATH, required = true, example = "1")

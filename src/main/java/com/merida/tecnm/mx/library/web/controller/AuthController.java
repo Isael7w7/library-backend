@@ -1,6 +1,6 @@
 package com.merida.tecnm.mx.library.web.controller;
 
-import com.merida.tecnm.mx.library.domain.service.BusinessValidationException;
+import com.merida.tecnm.mx.library.domain.service.ConflictException;
 import com.merida.tecnm.mx.library.persistence.crud.UsuarioCrudRepository;
 import com.merida.tecnm.mx.library.persistence.entity.Usuario;
 import com.merida.tecnm.mx.library.security.JwtUtil;
@@ -52,7 +52,8 @@ public class AuthController {
     @ApiResponses({
             @ApiResponse(responseCode = "200", description = "Autenticación exitosa"),
             @ApiResponse(responseCode = "400", description = "Solicitud inválida"),
-            @ApiResponse(responseCode = "401", description = "Credenciales inválidas")
+            @ApiResponse(responseCode = "401", description = "Credenciales inválidas"),
+            @ApiResponse(responseCode = "409", description = "Conflicto con el estado actual o integridad de datos")
     })
     @io.swagger.v3.oas.annotations.parameters.RequestBody(
             required = true,
@@ -93,11 +94,12 @@ public class AuthController {
     )
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Usuario registrado"),
-            @ApiResponse(responseCode = "400", description = "Datos inválidos o correo ya registrado")
+            @ApiResponse(responseCode = "400", description = "Datos inválidos"),
+            @ApiResponse(responseCode = "409", description = "Conflicto con el estado actual o integridad de datos")
     })
     public ResponseEntity<Void> register(@Valid @RequestBody RegisterRequest request) {
         if (usuarioCrudRepository.findByCorreo(request.correo()).isPresent()) {
-            throw new BusinessValidationException("El correo ya está registrado.");
+            throw new ConflictException("El correo ya está registrado.");
         }
 
         Usuario usuario = new Usuario();

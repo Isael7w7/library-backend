@@ -57,7 +57,7 @@ public class LoanService {
                 throw new BusinessValidationException("La cantidad de cada libro debe ser mayor que cero.");
             }
             if (quantitiesByBook.putIfAbsent(item.getBookId(), item.getQuantity()) != null) {
-                throw new BusinessValidationException("No se permiten libros duplicados en los detalles del préstamo.");
+                throw new ConflictException("No se permiten libros duplicados en los detalles del préstamo.");
             }
         }
 
@@ -98,7 +98,7 @@ public class LoanService {
         Loan loan = loanRepository.getById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("No existe el préstamo con ID " + id + "."));
         if ("DEVUELTO".equalsIgnoreCase(loan.getStatus())) {
-            throw new BusinessValidationException("El préstamo ya fue devuelto.");
+            throw new ConflictException("El préstamo ya fue devuelto.");
         }
 
         for (LoanItem item : loan.getItems()) {

@@ -1,6 +1,7 @@
 package com.merida.tecnm.mx.library.web.advice;
 
 import com.merida.tecnm.mx.library.domain.service.BusinessValidationException;
+import com.merida.tecnm.mx.library.domain.service.ConflictException;
 import com.merida.tecnm.mx.library.domain.service.ResourceNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
 import org.slf4j.Logger;
@@ -41,11 +42,30 @@ public class GlobalExceptionHandler {
         return response(HttpStatus.NOT_FOUND, exception.getMessage(), request);
     }
 
+    @ExceptionHandler(ConflictException.class)
+    public ResponseEntity<ErrorResponse> handleConflict(
+            ConflictException exception,
+            HttpServletRequest request
+    ) {
+        return response(HttpStatus.CONFLICT, exception.getMessage(), request);
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ErrorResponse> handleDataIntegrityViolation(
+            DataIntegrityViolationException exception,
+            HttpServletRequest request
+    ) {
+        return response(
+                HttpStatus.CONFLICT,
+                "Conflicto de integridad de datos: el registro ya existe o está asociado a otros registros",
+                request
+        );
+    }
+
     @ExceptionHandler({
             BusinessValidationException.class,
             MethodArgumentNotValidException.class,
-            HttpMessageNotReadableException.class,
-            DataIntegrityViolationException.class
+            HttpMessageNotReadableException.class
     })
     public ResponseEntity<ErrorResponse> handleBadRequest(Exception exception, HttpServletRequest request) {
         String message;
