@@ -108,7 +108,7 @@ public class LoanController {
             @ApiResponse(responseCode = "401", description = "Autenticación requerida o token inválido"),
             @ApiResponse(responseCode = "403", description = "Acceso denegado"),
             @ApiResponse(responseCode = "404", description = "No existe el usuario o alguno de los libros indicados"),
-            @ApiResponse(responseCode = "409", description = "Conflicto con el estado actual o integridad de datos")
+            @ApiResponse(responseCode = "409", description = "Conflicto de integridad de datos o estado del recurso")
     })
     public ResponseEntity<Loan> create(@Valid @RequestBody Loan loan) {
         Loan saved = loanService.save(loan);
@@ -129,7 +129,7 @@ public class LoanController {
             @ApiResponse(responseCode = "401", description = "Autenticación requerida o token inválido"),
             @ApiResponse(responseCode = "403", description = "Acceso denegado"),
             @ApiResponse(responseCode = "404", description = "Préstamo no encontrado"),
-            @ApiResponse(responseCode = "409", description = "Conflicto con el estado actual o integridad de datos")
+            @ApiResponse(responseCode = "409", description = "Conflicto de integridad de datos o estado del recurso")
     })
     public ResponseEntity<Loan> returnLoan(
             @Parameter(name = "id", description = "Identificador del préstamo", in = ParameterIn.PATH, required = true, example = "1")

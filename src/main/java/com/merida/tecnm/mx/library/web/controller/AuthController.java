@@ -53,7 +53,7 @@ public class AuthController {
             @ApiResponse(responseCode = "200", description = "Autenticación exitosa"),
             @ApiResponse(responseCode = "400", description = "Solicitud inválida"),
             @ApiResponse(responseCode = "401", description = "Credenciales inválidas"),
-            @ApiResponse(responseCode = "409", description = "Conflicto con el estado actual o integridad de datos")
+            @ApiResponse(responseCode = "409", description = "Conflicto de integridad de datos o estado del recurso")
     })
     @io.swagger.v3.oas.annotations.parameters.RequestBody(
             required = true,
@@ -95,7 +95,7 @@ public class AuthController {
     @ApiResponses({
             @ApiResponse(responseCode = "201", description = "Usuario registrado"),
             @ApiResponse(responseCode = "400", description = "Datos inválidos"),
-            @ApiResponse(responseCode = "409", description = "Conflicto con el estado actual o integridad de datos")
+            @ApiResponse(responseCode = "409", description = "Conflicto de integridad de datos o estado del recurso")
     })
     public ResponseEntity<Void> register(@Valid @RequestBody RegisterRequest request) {
         if (usuarioCrudRepository.findByCorreo(request.correo()).isPresent()) {

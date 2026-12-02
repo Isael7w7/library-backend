@@ -80,7 +80,7 @@ public class CategoryController {
             @ApiResponse(responseCode = "400", description = "Datos inválidos"),
             @ApiResponse(responseCode = "401", description = "Autenticación requerida o token inválido"),
             @ApiResponse(responseCode = "403", description = "Acceso denegado"),
-            @ApiResponse(responseCode = "409", description = "Conflicto con el estado actual o integridad de datos")
+            @ApiResponse(responseCode = "409", description = "Conflicto de integridad de datos o estado del recurso")
     })
     public ResponseEntity<Category> create(@RequestBody Category category) {
         Category saved = categoryService.save(category);
@@ -108,7 +108,7 @@ public class CategoryController {
             @ApiResponse(responseCode = "401", description = "Autenticación requerida o token inválido"),
             @ApiResponse(responseCode = "403", description = "Acceso denegado"),
             @ApiResponse(responseCode = "404", description = "Categoría no encontrada"),
-            @ApiResponse(responseCode = "409", description = "Conflicto con el estado actual o integridad de datos")
+            @ApiResponse(responseCode = "409", description = "Conflicto de integridad de datos o estado del recurso")
     })
     public ResponseEntity<Category> update(
             @Parameter(name = "id", description = "Identificador de la categoría", in = ParameterIn.PATH, required = true, example = "1")
@@ -129,7 +129,7 @@ public class CategoryController {
             @ApiResponse(responseCode = "401", description = "Autenticación requerida o token inválido"),
             @ApiResponse(responseCode = "403", description = "Acceso denegado"),
             @ApiResponse(responseCode = "404", description = "Categoría no encontrada"),
-            @ApiResponse(responseCode = "409", description = "Conflicto con el estado actual o integridad de datos")
+            @ApiResponse(responseCode = "409", description = "Conflicto de integridad de datos o estado del recurso")
     })
     public ResponseEntity<Void> delete(
             @Parameter(name = "id", description = "Identificador de la categoría", in = ParameterIn.PATH, required = true, example = "1")
